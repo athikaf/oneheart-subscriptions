@@ -1,0 +1,283 @@
+/* ─── Tokens ──────────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0a0a0b;
+  --surface: #111113;
+  --surface2: #18181c;
+  --border: #252529;
+  --border2: #2e2e34;
+  --red: #e8334a;
+  --red-dim: #e8334a22;
+  --green: #22c55e;
+  --brown: #c07b39;
+  --purple: #a78bfa;
+  --text: #f0f0f2;
+  --text2: #8888a0;
+  --text3: #55555f;
+  --mono: 'SF Mono', 'Fira Code', 'Fira Mono', monospace;
+}
+
+/* ─── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ─── App ─────────────────────────────────────────────────────────────────── */
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+header {
+  padding: 40px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  font-size: 28px;
+  color: var(--red);
+  line-height: 1;
+}
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.header-meta {
+  display: flex;
+  gap: 8px;
+}
+.badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.badge-program { color: var(--text3); font-size: 10px; }
+.tagline {
+  font-size: 14px;
+  color: var(--text2);
+  max-width: 500px;
+}
+
+/* ─── Wallets bar ─────────────────────────────────────────────────────────── */
+.wallets-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.wallet-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.chip-label {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.3;
+}
+.chip-addr {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* ─── Step cards ──────────────────────────────────────────────────────────── */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.step-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.step-card.done { border-color: #22c55e30; }
+.step-card.error { border-color: #e8334a30; }
+.step-card.disabled { opacity: 0.5; }
+
+.step-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 20px 16px;
+}
+.step-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  padding-top: 3px;
+  flex-shrink: 0;
+  width: 24px;
+}
+.step-titles { flex: 1; }
+.step-titles h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+  letter-spacing: -0.01em;
+}
+.step-titles p {
+  font-size: 13px;
+  color: var(--text2);
+}
+.step-status { padding-top: 2px; }
+.status-icon {
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 700;
+}
+.status-icon.err { color: var(--red); }
+
+/* ─── Log ─────────────────────────────────────────────────────────────────── */
+.step-log {
+  margin: 0 20px 12px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.log-line {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.8;
+}
+
+/* ─── Result ──────────────────────────────────────────────────────────────── */
+.step-result {
+  margin: 0 20px 16px;
+  padding: 12px 14px;
+  background: #22c55e08;
+  border: 1px solid #22c55e20;
+  border-radius: 8px;
+}
+.step-result.result-error {
+  background: var(--red-dim);
+  border-color: #e8334a30;
+}
+.result-message {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.result-data { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.result-key {
+  font-size: 12px;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+.result-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+  text-align: right;
+  word-break: break-all;
+}
+.solscan-link {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--red);
+  text-decoration: none;
+  font-weight: 500;
+}
+.solscan-link:hover { text-decoration: underline; }
+
+/* ─── Button ──────────────────────────────────────────────────────────────── */
+.step-actions {
+  padding: 0 20px 20px;
+}
+.step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--red);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  letter-spacing: -0.01em;
+}
+.step-btn:hover:not(:disabled) { opacity: 0.85; }
+.step-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ─── Spinner ─────────────────────────────────────────────────────────────── */
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #ffffff50;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Footer ──────────────────────────────────────────────────────────────── */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+footer p { font-size: 13px; color: var(--text3); margin-bottom: 4px; }
+footer strong { color: var(--text2); }
+.footer-sub { font-size: 11px; }
+footer code {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .wallets-bar { grid-template-columns: repeat(2, 1fr); }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
