@@ -53,6 +53,16 @@ Cumulative — donors choose one per donation event. 90-day claim window per don
 
 ## How the Subscriptions SDK Is Used
 
+### Why we include the subscriptions folder
+
+The `subscriptions/` directory contains the cloned [solana-program/subscriptions](https://github.com/solana-program/subscriptions) repo. We use it solely to obtain the compiled program binary via:
+
+```bash
+solana program dump De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44 subscriptions.so --url devnet
+```
+
+This lets us run the canonical Subscriptions program at its exact mainnet/devnet address on a local validator — no Rust compilation needed, no devnet rate limits, full control over the environment. The program binary is loaded at startup via `--bpf-program` so every transaction in the demo hits the real audited program logic, just locally.
+
 ### Fixed Delegation — the core primitive
 
 The entire reward flow runs through two SDK calls.
